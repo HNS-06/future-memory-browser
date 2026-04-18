@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Inter", "Helvetica Neue", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", sans-serif;
+  --font-mono: "Courier Prime", "Courier New", monospace;
+  --font-serif: "Georgia", serif;
+
+  --color-background: #E4E3E0;
+  --color-surface: #E4E3E0;
+  --color-surface-high: #DDD;
+  --color-primary: #2563EB;
+  --color-ink: #141414;
+  --color-line: #141414;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-ink font-body border-[8px] border-ink h-screen overflow-hidden;
+  }
+  
+  /* Global smooth transitions for interactive elements */
+  button, a, .interactive {
+    @apply transition-all duration-200 ease-in-out;
+  }
+}
+
+@layer utilities {
+  .high-density-panel {
+    @apply border-line border;
+  }
+  
+  .label-text {
+    @apply font-serif italic text-[11px] uppercase opacity-60 tracking-wider;
+  }
+  
+  .mono-value {
+    @apply font-mono font-bold;
+  }
+  
+  .brutal-btn {
+    @apply border border-line px-4 py-2 text-[11px] uppercase font-bold cursor-pointer transition-all duration-100 hover:bg-ink hover:text-background active:scale-[0.98] focus:outline-none;
+  }
+
+  .brutal-btn-primary {
+    @apply bg-ink text-background;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Fade-in animation class */
+  .fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Skeleton pulse for loading states or decorative elements */
+  .pulse-slow {
+    animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.3; }
+  }
+}
